@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if error %}<div class="message error" id="message-error">{{ error }}</div>{% endif %}
+{% if success %}<div class="message success" id="message-success">{{ success }}</div>{% endif %}
+
+<form method="post" id="create-member-form">
+    <h2>Mitglied anlegen</h2>
+    <input type="hidden" name="action" value="create">
+    <label for="first_name">Vorname *</label>
+    <input id="first_name" name="first_name" type="text">
+
+    <label for="last_name">Nachname *</label>
+    <input id="last_name" name="last_name" type="text">
+
+    <label for="profession">Beruf *</label>
+    <input id="profession" name="profession" type="text">
+
+    <label for="member_number">Mitgliedsnummer *</label>
+    <input id="member_number" name="member_number" type="text">
+
+    <button id="create-member-button" type="submit">Mitglied speichern</button>
+</form>
+
+<form method="post" id="search-member-form">
+    <h2>Mitglied suchen</h2>
+    <input type="hidden" name="action" value="search">
+    <label for="search_member_number">Mitgliedsnummer</label>
+    <input id="search_member_number" name="search_member_number" type="text">
+    <button id="search-member-button" type="submit">Suchen</button>
+</form>
+
+{% if found_member %}
+<section id="search-result">
+    <h2>Suchergebnis</h2>
+    <p>{{ found_member.member_number }} - {{ found_member.first_name }} {{ found_member.last_name }} - {{ found_member.profession }}</p>
+    <a id="edit-found-member" href="{{ url_for('edit_member', member_number=found_member.member_number) }}">Mitglied bearbeiten</a>
+</section>
+{% endif %}
+
+<section>
+    <h2>Mitgliederliste</h2>
+    <table id="members-table">
+        <thead>
+            <tr>
+                <th>Mitgliedsnummer</th>
+                <th>Vorname</th>
+                <th>Nachname</th>
+                <th>Beruf</th>
+                <th>Aktion</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in members %}
+            <tr>
+                <td>{{ member.member_number }}</td>
+                <td>{{ member.first_name }}</td>
+                <td>{{ member.last_name }}</td>
+                <td>{{ member.profession }}</td>
+                <td><a href="{{ url_for('edit_member', member_number=member.member_number) }}">Bearbeiten</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post" id="edit-member-form">
+    <h2>Mitglied bearbeiten</h2>
+    {% if error %}<div class="message error" id="message-error">{{ error }}</div>{% endif %}
+    <p>Mitgliedsnummer: <strong id="edit-member-number">{{ member.member_number }}</strong></p>
+
+    <label for="first_name">Vorname *</label>
+    <input id="first_name" name="first_name" type="text" value="{{ member.first_name }}">
+
+    <label for="last_name">Nachname *</label>
+    <input id="last_name" name="last_name" type="text" value="{{ member.last_name }}">
+
+    <label for="profession">Beruf *</label>
+    <input id="profession" name="profession" type="text" value="{{ member.profession }}">
+
+    <button id="save-member-button" type="submit">Änderungen speichern</button>
+</form>
+{% endblock %}
