@@ -1,10 +1,41 @@
-# robot-framework-versorgungswerk-demo
+# Robot Framework Versorgungswerk Demo
 
-Dieses Projekt ist ein lokal ausführbares QA-Portfolio-Projekt für Bewerbungen im Bereich Softwaretest und Qualitätssicherung. Es demonstriert fachliche Testfalldokumentation, automatisierte positive und negative Testfälle mit Robot Framework sowie eine einfache, wartbare Keyword-Struktur.
+QA-Portfolio-Projekt fuer Softwaretest und Qualitaetssicherung mit Robot Framework, SeleniumLibrary und einer kleinen Flask-Web-App.
 
-## Fachlicher Hintergrund
+Das Projekt zeigt anhand einer fachlich angelehnten Anwendung fuer ein berufsstaendisches Versorgungswerk, wie Testfaelle dokumentiert, automatisiert ausgefuehrt und Fehler reproduzierbar analysiert werden koennen.
 
-Die Demo-Anwendung bildet vereinfachte Abläufe eines berufsständischen Versorgungswerks ab. Im Fokus stehen Stammdaten von Mitgliedern, Beitragserfassung, Zahlungsstatus und reproduzierbare Fehleranalyse. Die App ist bewusst klein gehalten, damit die Testlogik und die Qualitätssicherungs-Arbeitsweise im Vordergrund stehen.
+## Ziel des Projekts
+
+Dieses Repository wurde als Bewerbungs- und Portfolio-Projekt erstellt. Es soll zeigen, dass ich:
+
+- fachliche Anforderungen in Testfaelle uebersetzen kann
+- positive und negative Tests automatisieren kann
+- Robot Framework mit SeleniumLibrary praktisch einsetzen kann
+- wiederverwendbare Keywords und zentrale Variablen nutze
+- Testergebnisse und Fehler nachvollziehbar dokumentiere
+
+## Fachlicher Kontext
+
+Die Demo-Anwendung bildet vereinfachte Ablaeufe aus dem Umfeld eines Versorgungswerks ab:
+
+- Login
+- Mitgliederverwaltung
+- Stammdatenpflege
+- Beitragserfassung
+- Zahlungsstatus von Beitraegen
+- Validierungs- und Fehlermeldungen
+
+Der Fokus liegt nicht auf einer komplexen Produktiv-Anwendung, sondern auf einer sauberen und gut nachvollziehbaren QA-Demo.
+
+## Funktionen der Web-App
+
+- Login mit gueltigen und ungueltigen Zugangsdaten
+- Mitglied anlegen
+- Pflichtfeldvalidierung bei Mitgliedsdaten
+- Mitglied suchen
+- Mitglied bearbeiten
+- Beitrag fuer ein Mitglied erfassen
+- Zahlungsstatus von `offen` auf `bezahlt` aendern
 
 ## Technologien
 
@@ -12,34 +43,52 @@ Die Demo-Anwendung bildet vereinfachte Abläufe eines berufsständischen Versorg
 - Flask
 - Robot Framework
 - SeleniumLibrary
-- HTML-Templates mit Jinja2
-- In-Memory-Datenhaltung für eine einfache lokale Demo
+- HTML/Jinja2 Templates
+- In-Memory-Datenhaltung fuer einfache lokale Testbarkeit
 
 ## Projektstruktur
 
 ```text
 robot-framework-versorgungswerk-demo/
-├── app/
-│   ├── app.py
-│   ├── requirements.txt
-│   └── templates/
-├── tests/
-│   ├── login.robot
-│   ├── members.robot
-│   └── contributions.robot
-├── resources/
-│   ├── keywords.robot
-│   └── variables.robot
-├── docs/
-│   ├── testfaelle.md
-│   └── beispiel-bugreport.md
-├── README.md
-└── .gitignore
+|-- app/
+|   |-- app.py
+|   |-- requirements.txt
+|   `-- templates/
+|-- tests/
+|   |-- login.robot
+|   |-- members.robot
+|   `-- contributions.robot
+|-- resources/
+|   |-- keywords.robot
+|   `-- variables.robot
+|-- docs/
+|   |-- testfaelle.md
+|   `-- beispiel-bugreport.md
+|-- README.md
+`-- .gitignore
 ```
+
+## Automatisierte Testfaelle
+
+Die Robot-Tests decken folgende Szenarien ab:
+
+| Bereich | Testfall |
+| --- | --- |
+| Login | Erfolgreicher Login |
+| Login | Login mit falschem Passwort zeigt Fehlermeldung |
+| Mitglieder | Mitglied mit gueltigen Daten anlegen |
+| Mitglieder | Mitglied ohne Pflichtfelder zeigt Validierungsfehler |
+| Mitglieder | Angelegtes Mitglied ueber Suche finden |
+| Mitglieder | Mitgliedsdaten bearbeiten |
+| Beitraege | Beitrag fuer Mitglied erfassen |
+| Beitraege | Zahlungsstatus von offen auf bezahlt aendern |
 
 ## Installation
 
-Voraussetzung: Python 3.10 oder neuer sowie ein installierter Chrome-Browser.
+Voraussetzungen:
+
+- Python 3.10 oder neuer
+- Google Chrome
 
 ```powershell
 cd robot-framework-versorgungswerk-demo
@@ -49,8 +98,6 @@ pip install -r app\requirements.txt
 pip install robotframework robotframework-seleniumlibrary
 ```
 
-Selenium Manager lädt bei aktuellen Selenium-Versionen den passenden ChromeDriver automatisch. Falls das lokal nicht funktioniert, muss ein zur Chrome-Version passender ChromeDriver im `PATH` verfügbar sein.
-
 ## Web-App starten
 
 ```powershell
@@ -59,46 +106,79 @@ cd robot-framework-versorgungswerk-demo
 python app\app.py
 ```
 
-Die Anwendung ist danach unter `http://127.0.0.1:5000` erreichbar.
+Danach ist die Anwendung erreichbar unter:
+
+```text
+http://127.0.0.1:5000
+```
 
 Login-Daten:
 
-- Benutzer: `testuser`
-- Passwort: `password123`
+```text
+Benutzer: testuser
+Passwort: password123
+```
 
-## Robot-Tests ausführen
+## Robot-Tests ausfuehren
 
-Die Web-App muss während des Testlaufs gestartet sein.
+Die Flask-App muss waehrend des Testlaufs laufen.
+
+Alle Tests:
 
 ```powershell
-cd robot-framework-versorgungswerk-demo
-.\.venv\Scripts\Activate.ps1
 robot tests
 ```
 
-Robot Framework erzeugt nach dem Lauf unter anderem:
+Nur Login-Tests:
 
-- `report.html`
-- `log.html`
-- `output.xml`
+```powershell
+robot tests\login.robot
+```
 
-## Teststruktur
+Ein einzelner Testfall:
 
-Die Tests sind fachlich nach Funktionsbereichen getrennt:
+```powershell
+robot --test "Erfolgreicher Login" tests\login.robot
+```
 
-- `tests/login.robot`: Login und Fehlermeldung bei falschem Passwort
-- `tests/members.robot`: Mitgliederanlage, Validierung, Suche und Bearbeitung
-- `tests/contributions.robot`: Beitragserfassung und Änderung des Zahlungsstatus
+Ergebnisse werden standardmaessig hier erzeugt:
 
-Wiederverwendbare Testschritte liegen in `resources/keywords.robot`. Testdaten und zentrale Konfiguration wie URL, Browser und Login-Daten liegen in `resources/variables.robot`.
+```text
+output.xml
+log.html
+report.html
+```
 
-Jeder Robot-Test setzt die Testdaten über einen lokalen Reset-Endpunkt zurück. Dadurch sind die Testfälle unabhängig voneinander und reproduzierbar ausführbar.
+`report.html` bietet eine kompakte Testuebersicht. `log.html` enthaelt die detaillierten Schritte, Keywords, Argumente und Fehlermeldungen.
+
+## Testdesign
+
+Die Tests sind bewusst lesbar und wartbar aufgebaut:
+
+- `tests/*.robot` enthaelt die fachlichen Testfaelle
+- `resources/keywords.robot` enthaelt wiederverwendbare Aktionen
+- `resources/variables.robot` enthaelt Testdaten und Konfiguration
+- `docs/testfaelle.md` dokumentiert die fachlichen Testfaelle
+- `docs/beispiel-bugreport.md` zeigt einen beispielhaften Bugreport
+
+Beispiel fuer ein wiederverwendbares Keyword:
+
+```robot
+Mitglied Anlegen
+    [Arguments]    ${first_name}    ${last_name}    ${profession}    ${member_number}
+    Go To    ${BASE_URL}/members
+    Input Text    id:first_name    ${first_name}
+    Input Text    id:last_name    ${last_name}
+    Input Text    id:profession    ${profession}
+    Input Text    id:member_number    ${member_number}
+    Click Button    id:create-member-button
+```
 
 ## Dokumentation
 
-- `docs/testfaelle.md` enthält die fachliche Testfalldokumentation.
-- `docs/beispiel-bugreport.md` zeigt einen beispielhaften Bugreport mit Reproduktionsschritten, Erwartung, tatsächlichem Verhalten und möglicher Ursache.
+- [Testfalldokumentation](docs/testfaelle.md)
+- [Beispiel-Bugreport](docs/beispiel-bugreport.md)
 
-## Portfolio-Hinweis
+## Hinweis
 
-Dieses Projekt wurde als QA-/Robot-Framework-Portfolio-Projekt erstellt. Es soll zeigen, dass fachliche Anforderungen verstanden, dokumentiert und mit automatisierten Tests reproduzierbar geprüft werden können.
+Dieses Projekt ist als QA-/Robot-Framework-Portfolio-Projekt entstanden und kann lokal ausgefuehrt, erweitert und fuer Bewerbungsgespraeche demonstriert werden.
